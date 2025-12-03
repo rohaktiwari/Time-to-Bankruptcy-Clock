@@ -1,0 +1,120 @@
+.clock-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl) var(--space-lg);
+  min-width: 300px;
+}
+
+.gauge-container {
+  position: relative;
+  width: 280px;
+  height: 180px;
+}
+
+.gauge-svg {
+  width: 100%;
+  height: auto;
+}
+
+.gauge-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  fill: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Center value */
+.gauge-value {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.value-number {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: block;
+  line-height: 1;
+}
+
+.value-label {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  margin-top: var(--space-xs);
+}
+
+.value-horizon {
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+}
+
+/* Risk indicator */
+.risk-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg-secondary);
+  border: 1px solid;
+  border-radius: 100px;
+}
+
+.risk-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.risk-text {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Scale legend */
+.scale-legend {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 var(--space-sm);
+}
+
+.scale-item {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .clock-gauge {
+    min-width: 260px;
+    padding: var(--space-md);
+  }
+  
+  .gauge-container {
+    width: 240px;
+    height: 160px;
+  }
+  
+  .value-number {
+    font-size: 1.5rem;
+  }
+}
+
